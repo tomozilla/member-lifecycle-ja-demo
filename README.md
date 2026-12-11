@@ -91,7 +91,7 @@ Prices from the Supabase pricing page and docs on 2026-12-11; check them again b
 | Auth emails (codes) | the built-in sender: 2 per hour, only to the project's team members | your own SMTP service (its own price; not checked) | done on the local stack: $0 |
 | Passkeys | no price listed that I could find | - | done on the local stack: $0 |
 
-- The app makes one function call when it opens (`list`) and one per action, plus one data API read for the report counts. No polling.
+- The app makes one function call when it opens (`list`) and two per action (the action, then `list` again to refresh), plus one data API read per refresh for the report counts. No polling.
 - The Pro plan itself ($25/month and up) and the compute of a throwaway project (Micro about $0.01 per hour) are separate from this demo.
 
 ## Security notes
