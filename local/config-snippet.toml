@@ -1,0 +1,16 @@
+# Add to supabase/config.toml of a LOCAL lab (supabase init), then `supabase stop && supabase start`.
+# The mail catcher (Mailpit) shows every email the local Auth sends: no real mailbox needed.
+
+[auth.email.template.magic_link]
+subject = "Your sign-in code"
+content_path = "./supabase/templates/magic_link.html"
+
+# Passkeys (experimental in the docs on 2026-12-11). The page that uses them must be served
+# from one of rp_origins; localhost is allowed without HTTPS.
+[auth.passkey]
+enabled = true
+
+[auth.webauthn]
+rp_display_name = "Online Class Demo"
+rp_id = "localhost"
+rp_origins = ["http://localhost:8732"]

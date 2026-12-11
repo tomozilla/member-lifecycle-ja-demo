@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Member console</h1>
+    <p class="sub">For the office of an online tutoring school: suspend, resume and change email, with a reason and a history</p>
+    <div id="who" hidden><span id="me"></span> <button id="logout" class="ghost">Sign out</button></div>
+  </header>
+
+  <form id="login" class="card">
+    <h2>Office sign-in (demo: email + password)</h2>
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+    <p id="loginMsg" class="msg"></p>
+  </form>
+
+  <section id="console" hidden>
+    <p class="note">"Suspend" stops sign-in and token refresh, and RLS hides the data too. <strong>The reports they wrote are kept.</strong> After you change someone's email, the old address can be used for a new person.</p>
+    <div class="card">
+      <h2>Members <button id="reload" class="ghost">Reload</button></h2>
+      <table id="members"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>State</th><th>Reports</th><th>Last sign-in</th><th></th></tr></thead><tbody></tbody></table>
+      <p id="listMsg" class="msg"></p>
+    </div>
+
+    <form id="act" class="card" hidden>
+      <h2 id="actTitle"></h2>
+      <label id="emailRow">New email <input id="newEmail" type="email"></label>
+      <label>Reason (kept in the history) <input id="reason" required minlength="2" placeholder="e.g. left at the end of November 2026"></label>
+      <div class="row"><button type="submit" id="actGo">Run</button> <button type="button" id="actCancel" class="ghost">Cancel</button></div>
+      <p id="actMsg" class="msg"></p>
+    </form>
+
+    <div class="card">
+      <h2>History (newest first)</h2>
+      <ol id="history"></ol>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

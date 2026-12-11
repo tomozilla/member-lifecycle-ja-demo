@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会員管理コンソール</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>会員管理コンソール</h1>
+    <p class="sub">オンライン教室の事務局用：停止・再開・メール変更を、理由と履歴つきで</p>
+    <div id="who" hidden><span id="me"></span> <button id="logout" class="ghost">ログアウト</button></div>
+  </header>
+
+  <form id="login" class="card">
+    <h2>事務局ログイン（デモ用：メール＋パスワード）</h2>
+    <label>メール <input id="email" type="email" autocomplete="username" required></label>
+    <label>パスワード <input id="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">ログイン</button>
+    <p id="loginMsg" class="msg"></p>
+  </form>
+
+  <section id="console" hidden>
+    <p class="note">「停止」はログインとトークン更新を止め、RLSでデータも見えなくします。<strong>書いたレポートは消えません。</strong>メールを変えると、元のアドレスを新しい人に使えます。</p>
+    <div class="card">
+      <h2>会員 <button id="reload" class="ghost">再読み込み</button></h2>
+      <table id="members"><thead><tr><th>名前</th><th>役割</th><th>メール</th><th>状態</th><th>レポート</th><th>最終ログイン</th><th></th></tr></thead><tbody></tbody></table>
+      <p id="listMsg" class="msg"></p>
+    </div>
+
+    <form id="act" class="card" hidden>
+      <h2 id="actTitle"></h2>
+      <label id="emailRow">新しいメール <input id="newEmail" type="email"></label>
+      <label>理由（履歴に残ります） <input id="reason" required minlength="2" placeholder="例：2026年11月末で退職"></label>
+      <div class="row"><button type="submit" id="actGo">実行</button> <button type="button" id="actCancel" class="ghost">やめる</button></div>
+      <p id="actMsg" class="msg"></p>
+    </form>
+
+    <div class="card">
+      <h2>履歴（新しい順）</h2>
+      <ol id="history"></ol>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

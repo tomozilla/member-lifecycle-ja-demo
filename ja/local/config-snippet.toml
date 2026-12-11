@@ -1,0 +1,16 @@
+# ローカルの実験環境（supabase init）の supabase/config.toml に足して、`supabase stop && supabase start`。
+# ローカルの Auth が送るメールは、メール受け取り役（Mailpit）で全部見られる。本物のメールボックスはいらない。
+
+[auth.email.template.magic_link]
+subject = "ログインコード"
+content_path = "./supabase/templates/magic_link.html"
+
+# パスキー（2026-12-11 時点のドキュメントでは実験的な機能）。使うページは rp_origins の
+# どれかから配信すること。localhost なら HTTPS なしで使える。
+[auth.passkey]
+enabled = true
+
+[auth.webauthn]
+rp_display_name = "Online Class Demo"
+rp_id = "localhost"
+rp_origins = ["http://localhost:8732"]
